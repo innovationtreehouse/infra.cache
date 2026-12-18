@@ -142,7 +142,10 @@ GIT_RC=128 GIT_CONFIG_GLOBAL="$TMP/none" git commit 2>/dev/null
 check git-fn-keeps-exit-code 128 $?
 check git-fn-quiet-on-success "" "$(GIT_CONFIG_GLOBAL="$TMP/none" git status 2>&1)"
 check git-fn-quiet-when-signed-in "" "$(GIT_RC=1 GIT_CONFIG_GLOBAL="$TMP/config" git commit 2>&1)"
-check git-fn-quiet-when-not-managed "" "$(unset GIT_CONFIG_GLOBAL; GIT_RC=1 git commit 2>&1)"
+check git-fn-quiet-when-not-managed "" "$(
+  unset GIT_CONFIG_GLOBAL
+  GIT_RC=1 git commit 2>&1
+)"
 check git-fn-windows-path "" "$(cd "$TMP" && GIT_RC=1 GIT_CONFIG_GLOBAL='.\config' git commit 2>&1)"
 unset -f git
 
