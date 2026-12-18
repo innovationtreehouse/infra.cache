@@ -54,6 +54,11 @@ New bash and Git Bash terminals print one line: `Signed in to GitHub as
 signin`. When git needs GitHub credentials and nobody is signed in, it
 prints that same hint before asking for a password.
 
+In those terminals, any git command that fails while nobody is signed in
+prints the hint again after git's own error. That covers `git commit`,
+where git only says "Please tell me who you are". VS Code's Source Control
+panel shows git's error without the hint.
+
 Do not sign in to github.com in the shared computer's browser. That leaves
 your whole GitHub account open for the next person.
 
