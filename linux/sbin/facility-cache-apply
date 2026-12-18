@@ -351,6 +351,16 @@ if [[ $- == *i* && $EUID -ne 0 && -x /usr/local/bin/treehouse-git ]]; then
   /usr/local/bin/treehouse-git hint
 fi
 complete -W "signin signout status" treehouse-git
+# Failed git command with no sign-in: repeat the hint, because git's own
+# "tell me who you are" error does not mention treehouse-git.
+git() {
+  command git "$@" || {
+    local rc=$?
+    [[ -z "${GIT_CONFIG_GLOBAL:-}" || -s "${GIT_CONFIG_GLOBAL//\\//}" ]] ||
+      echo "Not signed in to GitHub. Run: treehouse-git signin" >&2
+    return "$rc"
+  }
+}
 EOT
 else
   rm -f "$SHELL_HINT"

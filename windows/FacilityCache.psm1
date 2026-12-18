@@ -945,6 +945,16 @@ function Set-TreehouseGitPrompts {
 # facility-cache-managed: GitHub sign-in hint for interactive Git Bash on this shared machine.
 treehouse-git() { treehouse-git.cmd "$@"; }
 case $- in *i*) ;; *) return 0 ;; esac
+# Failed git command with no sign-in: repeat the hint, because git's own
+# "tell me who you are" error does not mention treehouse-git.
+git() {
+  command git "$@" || {
+    local rc=$?
+    [[ -z "${GIT_CONFIG_GLOBAL:-}" || -s "${GIT_CONFIG_GLOBAL//\\//}" ]] ||
+      echo "Not signed in to GitHub. Run: treehouse-git signin" >&2
+    return "$rc"
+  }
+}
 _th_s="${LOCALAPPDATA//\\//}/FacilityCache/gh-session"
 _th_login="" _th_exp=0 _th_now=0
 [ -s "$_th_s/login" ] && read -r _th_login <"$_th_s/login"
